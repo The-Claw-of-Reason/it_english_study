@@ -124,7 +124,6 @@ body.light .magic-bg::before {
     radial-gradient(ellipse at 90% 100%, rgba(14, 165, 233, .04), transparent 50%);
 }
 
-/* Сетка */
 .cyber-grid {
   position: absolute;
   inset: 0;
@@ -144,7 +143,6 @@ body.light .cyber-grid {
     linear-gradient(90deg, rgba(124, 58, 237, .05) 1px, transparent 1px);
 }
 
-/* Луна */
 .magic-moon {
   position: absolute;
   top: 40px;
@@ -169,7 +167,6 @@ body.light .magic-moon {
     transparent 72%);
 }
 
-/* Коты и лапки */
 .magic-cats {
   position: absolute;
   inset: 0;
@@ -191,7 +188,6 @@ body.light .magic-cat-item { opacity: .06; }
   display: block;
 }
 
-/* Нолики и единички */
 .binary-field {
   position: absolute;
   inset: 0;
@@ -211,7 +207,6 @@ body.light .magic-cat-item { opacity: .06; }
 }
 body.light .binary-item { opacity: .14; }
 
-/* Звёзды */
 .starfield {
   position: absolute;
   inset: 0;
@@ -232,7 +227,7 @@ body.light .binary-item { opacity: .14; }
 /* ============ ШАПКА ============ */
 .topbar {
   position: sticky; top: 0; z-index: 50;
-  padding: 16px 20px 14px;
+  padding: 15px 20px 13px;
   background: rgba(7, 6, 12, .85);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
@@ -242,18 +237,33 @@ body.light .topbar { background: rgba(244, 240, 251, .85); }
 
 .topbar-row {
   display: flex; align-items: center; justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 .brand {
-  display: flex; align-items: center; gap: 11px;
-  font-weight: 800;              /* было 700 - жирнее */
-  font-size: 22px;               /* было 16px - крупнее */
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
   letter-spacing: -.02em;
   color: var(--text);
 }
-.brand-icon {
-  color: var(--accent);
-  width: 26px; height: 26px;     /* иконка-звёздочка тоже крупнее */
+/* Аккуратный логотип в шапке */
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  object-fit: cover;
+  display: block;
+  flex-shrink: 0;
+  border: 1px solid rgba(176, 108, 255, .28);
+  background: var(--surface);
+  transition: border-color .25s, transform .25s;
+}
+.brand-logo.broken {
+  display: none;
+}
+.brand:hover .brand-logo {
+  border-color: var(--accent);
+  transform: scale(1.03);
 }
 .brand-text {
   background: var(--accent-grad);
@@ -261,13 +271,39 @@ body.light .topbar { background: rgba(244, 240, 251, .85); }
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: var(--accent);
-  /* опционально: мягкое свечение вокруг надписи */
-  filter: drop-shadow(0 0 10px var(--accent-glow));
+  filter: drop-shadow(0 0 8px var(--accent-glow));
 }
-/* Кнопка темы - картинка с котиками, без инверсии */
+.topbar-actions {
+  display: flex; align-items: center; gap: 10px;
+}
+
+/* Кнопка переключения языка заданий (EN / RU) */
+.lang-toggle {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-dim);
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
+  transition: border-color .25s, color .25s, background .25s;
+}
+.lang-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lang-toggle span.active {
+  color: var(--accent);
+}
+
+/* Кнопка темы */
 .theme-toggle {
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -293,13 +329,10 @@ body.light .topbar { background: rgba(244, 240, 251, .85); }
   transition: transform .7s cubic-bezier(.2,.8,.3,1);
   transform: rotate(0deg);
 }
-/* переворот на 180° при каждом клике */
 .theme-toggle.flip img {
   transform: rotate(180deg);
 }
-body.light .theme-toggle img {
-  filter: none;
-}
+body.light .theme-toggle img { filter: none; }
 
 /* Речь кота */
 .cat-speech {
@@ -366,14 +399,14 @@ main {
 .search:focus { outline: none; border-color: var(--accent); }
 .search::placeholder { color: var(--text-dim); }
 
-/* Карточки терминов */
+/* ============ КАРТОЧКИ ТЕРМИНОВ ============ */
 .cards { display: flex; flex-direction: column; gap: 8px; }
 
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 15px 17px;
+  padding: 16px 18px;
   cursor: pointer;
   transition: border-color .25s, box-shadow .35s, transform .15s, background .25s;
   box-shadow: var(--shadow);
@@ -384,24 +417,41 @@ main {
 .card:active { transform: scale(.995); }
 .card.flipped { border-color: var(--accent); }
 
-.card .front { font-weight: 600; font-size: 15px; color: var(--text); }
+.card .front { font-weight: 700; font-size: 17px; color: var(--text); letter-spacing: -.01em; }
 .card .front small {
-  display: block; font-weight: 400; font-size: 12px;
-  color: var(--text-dim); margin-top: 3px;
+  display: block; font-weight: 400; font-size: 11.5px;
+  color: var(--text-dim); margin-top: 4px; opacity: .75;
 }
-.card .back { display: none; font-size: 13px; color: var(--text); }
-.card .back .ru { font-weight: 500; margin-bottom: 9px; line-height: 1.5; }
+
+.card .back { display: none; color: var(--text); }
+.card .back .term-back {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+  letter-spacing: -.01em;
+}
 .card .back .ex {
-  font-size: 12.5px;
-  color: var(--text-dim);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
   padding-left: 11px;
   border-left: 2px solid var(--accent);
+  margin-bottom: 10px;
+  line-height: 1.45;
   font-family: monospace;
+}
+.card .back .ru {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--text-dim);
+  opacity: .75;
+  line-height: 1.4;
 }
 .card.flipped .front { display: none; }
 .card.flipped .back { display: block; }
 
-/* ============ ПРАКТИКА - обновлённый дизайн ============ */
+/* ============ ПРАКТИКА ============ */
 #studyHub { position: relative; }
 
 .practice-header {
@@ -487,7 +537,6 @@ main {
 .mode-btn.wide .mode-name { font-size: 15px; }
 .mode-btn.wide .mode-desc { text-align: left; }
 
-/* Экраны режимов */
 .mode-screen { display: none; }
 .mode-screen.active { display: block; animation: fadeIn .3s ease; }
 
@@ -520,7 +569,6 @@ main {
   position: relative;
 }
 
-/* Общее */
 .chip-row {
   display: flex; flex-wrap: wrap; gap: 7px;
   margin: 16px 0;
@@ -654,27 +702,33 @@ main {
 }
 .flash-card:hover { border-color: var(--accent); }
 .flash-term {
-  font-size: 24px; font-weight: 700;
+  font-size: 26px; font-weight: 800;
   letter-spacing: -.02em;
   color: var(--text);
 }
 .flash-hint {
   font-size: 12px; color: var(--text-dim);
-  margin-top: 12px;
-}
-.flash-ru {
-  font-size: 15px; font-weight: 500; color: var(--text);
-  margin-top: 16px; line-height: 1.55;
+  margin-top: 12px; opacity: .75;
 }
 .flash-ex {
-  font-size: 13px;
-  color: var(--text-dim);
-  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  margin-top: 18px;
   padding-left: 12px;
   border-left: 2px solid var(--accent);
   text-align: left;
   line-height: 1.5;
   font-family: monospace;
+}
+.flash-ru {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-dim);
+  opacity: .75;
+  margin-top: 14px;
+  line-height: 1.45;
+  text-align: left;
 }
 .flash-nav { display: flex; gap: 10px; width: 100%; }
 .flash-nav .btn { flex: 1; }
@@ -864,7 +918,6 @@ body.light .tabbar { background: rgba(244, 240, 251, .9); }
   border-radius: 2px;
 }
 
-/* Пусто */
 .empty {
   text-align: center; padding: 44px 20px;
   color: var(--text-dim); font-size: 13.5px;
@@ -872,23 +925,6 @@ body.light .tabbar { background: rgba(244, 240, 251, .9); }
 }
 .empty .icon { color: var(--accent); opacity: .4; }
 
-/* Кот-советник */
-.cat-tip {
-  margin-top: 20px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: linear-gradient(135deg, var(--accent-soft), transparent 80%);
-  border: 1px solid var(--border);
-  color: var(--text-dim);
-  font-size: 12.5px;
-  display: flex; align-items: center; gap: 10px;
-  line-height: 1.45;
-  position: relative;
-  z-index: 1;
-}
-.cat-tip .icon { color: var(--accent); flex-shrink: 0; }
-
-/* Лапка-водяной знак */
 .paw-mark {
   position: absolute;
   top: -18px; right: -18px;
@@ -903,7 +939,6 @@ body.light .tabbar { background: rgba(244, 240, 251, .9); }
 }
 body.light .paw-mark { opacity: .04; }
 
-/* Искры */
 .sparkle {
   position: fixed;
   pointer-events: none;
@@ -918,7 +953,6 @@ body.light .paw-mark { opacity: .04; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(210deg); }
 }
 
-/* ПК */
 @media (min-width: 481px) {
   body { padding: 20px 0; align-items: flex-start; }
   .phone {
@@ -1001,9 +1035,6 @@ body.light .paw-mark { opacity: .04; }
       <ellipse cx="19.9" cy="13.7" rx="1.9" ry="2.3"/>
       <path d="M12 12.6c2.8 0 5.1 2.1 5.1 4.6 0 2-1.7 3.3-3.7 2.9-.9-.2-1.9-.2-2.8 0-2 .4-3.7-.9-3.7-2.9 0-2.5 2.3-4.6 5.1-4.6Z"/>
     </symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24">
-      <path d="M12 3c.4 4.5 1.5 6.5 6 8-4.5 1.5-5.6 3.5-6 8-.4-4.5-1.5-6.5-6-8 4.5-1.5 5.6-3.5 6-8Z" fill="currentColor" stroke="none"/>
-    </symbol>
   </defs>
 </svg>
 
@@ -1021,16 +1052,30 @@ body.light .paw-mark { opacity: .04; }
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand">
-        <svg class="icon brand-icon"><use href="#i-sparkle"/></svg>
+        <img
+          src="IMG_20261212_174906_528.jpg"
+          alt="IT English logo"
+          class="brand-logo"
+          onerror="this.classList.add('broken')"
+        />
         <span class="brand-text">IT English</span>
       </div>
-      <button class="theme-toggle" id="themeToggle" aria-label="Сменить тему">
-        <img src="99a52d9ec25aac990b05ce9acd190ed6.jpg" alt="Смена темы" />
-      </button>
+      <div class="topbar-actions">
+        <!-- Переключатель языка заданий: EN / RU -->
+        <button class="lang-toggle" id="langToggle" aria-label="Switch task language">
+          <span id="langEn" class="active">EN</span>
+          <span>/</span>
+          <span id="langRu">RU</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
+          <img src="99a52d9ec25aac990b05ce9acd190ed6.jpg" alt="Theme" />
+        </button>
+      </div>
     </div>
     <p class="cat-speech" id="catSpeechWrap">
       <svg class="icon icon-sm"><use href="#i-cat"/></svg>
-      <span id="catSpeech">Готов к практике?</span>
+      <!-- Ready to practice? — Готов к практике? -->
+      <span id="catSpeech">Ready to practice?</span>
     </p>
   </header>
 
@@ -1038,28 +1083,28 @@ body.light .paw-mark { opacity: .04; }
 
     <section class="view active" id="view-ib">
       <h2 class="view-title">Information security</h2>
-      <p class="view-sub">Термины на каждый день</p>
+      <p class="view-sub" data-i18n="sub_ib">Everyday terms</p>
       <input type="text" class="search" data-search="ib" placeholder="Search" />
       <div class="cards" id="cards-ib"></div>
     </section>
 
     <section class="view" id="view-it">
       <h2 class="view-title">Development</h2>
-      <p class="view-sub">Деплой, код-ревью, процессы</p>
+      <p class="view-sub" data-i18n="sub_it">Deploy, code review, workflows</p>
       <input type="text" class="search" data-search="it" placeholder="Search" />
       <div class="cards" id="cards-it"></div>
     </section>
 
     <section class="view" id="view-abbr">
       <h2 class="view-title">Abbreviations</h2>
-      <p class="view-sub">CVE, SOC, SIEM - расшифровка</p>
+      <p class="view-sub" data-i18n="sub_abbr">CVE, SOC, SIEM — decoded</p>
       <input type="text" class="search" data-search="abbr" placeholder="Search" />
       <div class="cards" id="cards-abbr"></div>
     </section>
 
     <section class="view" id="view-slang">
       <h2 class="view-title">Slang</h2>
-      <p class="view-sub">Как говорят в чатах и на митапах</p>
+      <p class="view-sub" data-i18n="sub_slang">How devs talk in chats and meetups</p>
       <input type="text" class="search" data-search="slang" placeholder="Search" />
       <div class="cards" id="cards-slang"></div>
     </section>
@@ -1071,41 +1116,37 @@ body.light .paw-mark { opacity: .04; }
 
         <div class="practice-header">
           <h2 class="view-title">Practice</h2>
-          <p class="view-sub">Выберите формат занятия</p>
+          <p class="view-sub" data-i18n="sub_practice">Choose a practice mode</p>
         </div>
 
         <div class="modes">
           <button class="mode-btn" data-mode="quiz">
             <svg class="icon mode-icon"><use href="#i-target"/></svg>
             <span class="mode-name">Quiz</span>
-            <span class="mode-desc">4 варианта ответа</span>
+            <span class="mode-desc" data-i18n="desc_quiz">4 answer choices</span>
           </button>
           <button class="mode-btn" data-mode="flash">
             <svg class="icon mode-icon"><use href="#i-cards"/></svg>
             <span class="mode-name">Cards</span>
-            <span class="mode-desc">листайте и запоминайте</span>
+            <span class="mode-desc" data-i18n="desc_flash">flip and memorize</span>
           </button>
           <button class="mode-btn" data-mode="match">
             <svg class="icon mode-icon"><use href="#i-link"/></svg>
             <span class="mode-name">Comparison</span>
-            <span class="mode-desc">найдите пару</span>
+            <span class="mode-desc" data-i18n="desc_match">match the pairs</span>
           </button>
           <button class="mode-btn" data-mode="spell">
             <svg class="icon mode-icon"><use href="#i-pencil"/></svg>
             <span class="mode-name">Writing</span>
-            <span class="mode-desc">вспомните термин</span>
+            <span class="mode-desc" data-i18n="desc_spell">recall the term</span>
           </button>
           <button class="mode-btn wide" data-mode="game">
             <svg class="icon mode-icon"><use href="#i-gamepad"/></svg>
             <span class="mode-text">
               <span class="mode-name">Secure the System</span>
-              <span class="mode-desc">сценарии защиты на время</span>
+              <span class="mode-desc" data-i18n="desc_game">defense scenarios</span>
             </span>
           </button>
-        </div>
-
-        <div class="cat-tip">
-          <svg class="icon icon-sm"><use href="#i-cat"/></svg>
         </div>
       </div>
 
@@ -1116,7 +1157,7 @@ body.light .paw-mark { opacity: .04; }
           <div style="display:flex; justify-content:center; color:var(--accent); margin-bottom:14px">
             <svg class="icon icon-lg"><use href="#i-cat"/></svg>
           </div>
-          <div style="text-align:center; font-weight:600; font-size:15px; margin-bottom:4px">Выберите категорию</div>
+          <div style="text-align:center; font-weight:600; font-size:15px; margin-bottom:4px" data-i18n="choose_cat">Choose a category</div>
           <div class="chip-row" id="quizCats">
             <button class="chip active" data-cat="all">ALL</button>
             <button class="chip" data-cat="ib">INFOSEC</button>
@@ -1124,7 +1165,7 @@ body.light .paw-mark { opacity: .04; }
             <button class="chip" data-cat="abbr">ABBR?</button>
             <button class="chip" data-cat="slang">SLANG</button>
           </div>
-          <button class="btn btn-full" id="startQuiz">Начать квиз</button>
+          <button class="btn btn-full" id="startQuiz" data-i18n="btn_start_quiz">Start quiz</button>
         </div>
         <div class="panel" id="quizBox" style="display:none">
           <div class="progress">
@@ -1134,7 +1175,7 @@ body.light .paw-mark { opacity: .04; }
           <div class="q-text" id="qText">-</div>
           <div class="opts" id="qOpts"></div>
           <div class="fb" id="qFb"></div>
-          <button class="btn btn-full" id="qNext" style="margin-top:14px; display:none">Далее</button>
+          <button class="btn btn-full" id="qNext" style="margin-top:14px; display:none">Next →</button>
         </div>
         <div class="panel result" id="quizResult" style="display:none">
           <div class="result-icon"><svg class="icon"><use href="#i-cat"/></svg></div>
@@ -1146,7 +1187,7 @@ body.light .paw-mark { opacity: .04; }
             <svg class="icon star"><use href="#i-star"/></svg>
           </div>
           <div class="msg" id="qrMsg"></div>
-          <button class="btn btn-full" id="qRestart">Пройти ещё раз</button>
+          <button class="btn btn-full" id="qRestart" data-i18n="btn_restart">Try again</button>
         </div>
       </div>
 
@@ -1160,15 +1201,15 @@ body.light .paw-mark { opacity: .04; }
         <div class="flash-wrap">
           <div class="flash-card" id="flashCard">
             <div class="flash-term" id="fTerm">-</div>
-            <div class="flash-hint" id="fHint">Click to see the translation</div>
+            <div class="flash-hint" id="fHint" data-i18n="tap_card">Tap to see example & translation</div>
             <div id="fBack" style="display:none; width:100%">
-              <div class="flash-ru" id="fRu"></div>
               <div class="flash-ex" id="fEx"></div>
+              <div class="flash-ru" id="fRu"></div>
             </div>
           </div>
           <div class="flash-nav">
             <button class="btn btn-ghost" id="fPrev">← Back</button>
-            <button class="btn" id="fNext">Далее →</button>
+            <button class="btn" id="fNext">Next →</button>
           </div>
         </div>
       </div>
@@ -1180,8 +1221,8 @@ body.light .paw-mark { opacity: .04; }
           <div class="progress-track"><div class="progress-fill" id="mFill"></div></div>
           <span id="mCount">0/0</span>
         </div>
-        <div style="text-align:center; font-size:13px; color:var(--text-dim); margin-bottom:14px">
-          Найдите пару: термин - перевод
+        <div style="text-align:center; font-size:13px; color:var(--text-dim); margin-bottom:14px" data-i18n="match_hint">
+          Find a pair: term — translation
         </div>
         <div class="match-grid" id="matchGrid"></div>
         <div class="fb" id="mFb" style="margin-top:14px"></div>
@@ -1195,12 +1236,12 @@ body.light .paw-mark { opacity: .04; }
           <span id="sCount">0/0</span>
         </div>
         <div class="panel">
-          <div style="text-align:center; font-size:13px; color:var(--text-dim); margin-bottom:12px">
-            Напишите термин по-английски
+          <div style="text-align:center; font-size:13px; color:var(--text-dim); margin-bottom:12px" data-i18n="spell_hint">
+            Type the term in English
           </div>
           <div class="spell-ru" id="sRu">-</div>
           <input type="text" class="spell-input" id="sInput" placeholder="type in English..." autocomplete="off" autocapitalize="off" spellcheck="false" />
-          <button class="btn btn-full" id="sCheck">Проверить</button>
+          <button class="btn btn-full" id="sCheck" data-i18n="btn_check">Check</button>
           <div class="fb" id="sFb"></div>
         </div>
       </div>
@@ -1209,13 +1250,13 @@ body.light .paw-mark { opacity: .04; }
       <div class="mode-screen" id="mode-game">
         <button class="back-btn" data-back>← Back</button>
         <div class="panel">
-          <div class="game-scenario" id="gScenario">Нажмите «Старт», чтобы начать</div>
+          <div class="game-scenario" id="gScenario">Press "Start" to begin</div>
           <div class="opts" id="gOpts"></div>
           <div class="game-score">
-            <span>Очки: <strong id="gScore">0</strong></span>
-            <span>Прочность: <strong id="gHp">3</strong></span>
+            <span><span data-i18n="score_lbl">Score</span>: <strong id="gScore">0</strong></span>
+            <span><span data-i18n="hp_lbl">HP</span>: <strong id="gHp">3</strong></span>
           </div>
-          <button class="btn btn-full" id="gStart" style="margin-top:16px">Старт</button>
+          <button class="btn btn-full" id="gStart" style="margin-top:16px" data-i18n="btn_start">Start</button>
         </div>
       </div>
 
@@ -1242,79 +1283,187 @@ body.light .paw-mark { opacity: .04; }
     </button>
     <button class="tab" data-view="study">
       <svg class="icon"><use href="#i-book"/></svg>
-      <span class="tab-label">PRACTIC</span>
+      <span class="tab-label">PRACTICE</span>
     </button>
   </nav>
 
 </div>
 
 <script>
-/* ==================== ДАННЫЕ ==================== */
+/* ==================== ЯЗЫК ЗАДАНИЙ (EN / RU) ==================== */
+let taskLang = localStorage.getItem("taskLang") || "en";
+
+const I18N = {
+  en: {
+    sub_ib: "Everyday terms",
+    sub_it: "Deploy, code review, workflows",
+    sub_abbr: "CVE, SOC, SIEM — decoded",
+    sub_slang: "How devs talk in chats and meetups",
+    sub_practice: "Choose a practice mode",
+    desc_quiz: "4 answer choices",
+    desc_flash: "flip and memorize",
+    desc_match: "match the pairs",
+    desc_spell: "recall the term",
+    desc_game: "defense scenarios",
+    choose_cat: "Choose a category",
+    btn_start_quiz: "Start quiz",
+    btn_restart: "Try again",
+    tap_card: "Tap to see example & translation",
+    match_hint: "Find a pair: term — translation",
+    spell_hint: "Type the term in English",
+    btn_check: "Check",
+    btn_next: "Next →",
+    btn_finish: "Finish",
+    btn_result: "Result",
+    score_lbl: "Score",
+    hp_lbl: "HP",
+    btn_start: "Start",
+    btn_again: "Play again",
+    btn_retry: "Retry",
+    game_idle: 'Press "Start" to begin',
+    game_win: "All challenges completed! ✦",
+    game_lose: "System compromised. Try again.",
+    nothing_found: "Nothing found",
+    fb_ok: "Correct!",
+    fb_no: "Wrong. The correct answer is highlighted.",
+    match_done: "All pairs matched! Tap 'Back' to play again.",
+    spell_done: "All words completed! ✦",
+    spell_done_sub: "Tap 'Back' to start again."
+  },
+  ru: {
+    sub_ib: "Термины на каждый день",
+    sub_it: "Деплой, код-ревью, процессы",
+    sub_abbr: "CVE, SOC, SIEM — расшифровка",
+    sub_slang: "Как говорят в чатах и на митапах",
+    sub_practice: "Выберите формат занятия",
+    desc_quiz: "4 варианта ответа",
+    desc_flash: "листайте и запоминайте",
+    desc_match: "найдите пару",
+    desc_spell: "вспомните термин",
+    desc_game: "сценарии защиты на время",
+    choose_cat: "Выберите категорию",
+    btn_start_quiz: "Начать квиз",
+    btn_restart: "Пройти ещё раз",
+    tap_card: "Нажмите, чтобы увидеть пример и перевод",
+    match_hint: "Найдите пару: термин — перевод",
+    spell_hint: "Напишите термин по-английски",
+    btn_check: "Проверить",
+    btn_next: "Далее →",
+    btn_finish: "Завершить",
+    btn_result: "Результат",
+    score_lbl: "Очки",
+    hp_lbl: "Прочность",
+    btn_start: "Старт",
+    btn_again: "Ещё раз",
+    btn_retry: "Заново",
+    game_idle: "Нажмите «Старт», чтобы начать",
+    game_win: "Все испытания пройдены! ✦",
+    game_lose: "Система взломана. Попробуйте ещё раз.",
+    nothing_found: "Ничего не найдено",
+    fb_ok: "Верно!",
+    fb_no: "Неверно. Правильный ответ подсвечен.",
+    match_done: "Все пары найдены. Нажмите «Назад», чтобы сыграть ещё.",
+    spell_done: "Все слова пройдены! ✦",
+    spell_done_sub: "Нажмите «Назад» и начните заново."
+  }
+};
+
+function t(key) {
+  return (I18N[taskLang] && I18N[taskLang][key]) || key;
+}
+
+function applyLang() {
+  document.getElementById("langEn").classList.toggle("active", taskLang === "en");
+  document.getElementById("langRu").classList.toggle("active", taskLang === "ru");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    el.textContent = t(key);
+  });
+  ["ib","it","abbr","slang"].forEach(c => {
+    const inp = document.querySelector(`.search[data-search="${c}"]`);
+    renderCards(c, inp ? inp.value : "");
+  });
+  if (document.getElementById("mode-quiz").classList.contains("active") && document.getElementById("quizBox").style.display === "block") {
+    showQ();
+  }
+  if (document.getElementById("mode-game").classList.contains("active")) {
+    if (gameState.active) showGame();
+    else document.getElementById("gScenario").textContent = t("game_idle");
+  }
+}
+
+document.getElementById("langToggle").addEventListener("click", () => {
+  taskLang = taskLang === "en" ? "ru" : "en";
+  localStorage.setItem("taskLang", taskLang);
+  applyLang();
+});
+
+/* ==================== ДАННЫЕ КАРТОЧЕК ==================== */
 const DATA = {
   ib: [
-    { term: "Vulnerability", ru: "Уязвимость - слабое место в системе.", ex: "The patch fixes a critical vulnerability." },
-    { term: "Exploit", ru: "Эксплойт - код, использующий уязвимость.", ex: "Hackers used a zero-day exploit." },
+    { term: "Vulnerability", ru: "Уязвимость — слабое место в системе.", ex: "The patch fixes a critical vulnerability." },
+    { term: "Exploit", ru: "Эксплойт — код, использующий уязвимость.", ex: "Hackers used a zero-day exploit." },
     { term: "Breach", ru: "Утечка / взлом данных.", ex: "A data breach affected 2M users." },
-    { term: "Patch", ru: "Патч - обновление, закрывающее уязвимость.", ex: "Install the latest patch." },
-    { term: "Threat actor", ru: "Угрожающая сторона - хакер или группа.", ex: "The threat actor is linked to APT." },
-    { term: "Firewall", ru: "Файрвол - фильтр трафика.", ex: "Configure the firewall to block traffic." },
+    { term: "Patch", ru: "Патч — обновление, закрывающее уязвимость.", ex: "Install the latest patch." },
+    { term: "Threat actor", ru: "Угрожающая сторона — хакер или группа.", ex: "The threat actor is linked to APT." },
+    { term: "Firewall", ru: "Файрвол — фильтр трафика.", ex: "Configure the firewall to block traffic." },
     { term: "Encryption", ru: "Шифрование данных.", ex: "Use AES encryption at rest." },
     { term: "Malware", ru: "Вредоносное ПО.", ex: "The malware spread via phishing." },
-    { term: "Phishing", ru: "Фишинг - обман для кражи данных.", ex: "He clicked a phishing link." },
+    { term: "Phishing", ru: "Фишинг — обман для кражи данных.", ex: "He clicked a phishing link." },
     { term: "Ransomware", ru: "Шифровальщик с требованием выкупа.", ex: "Ransomware locked all files." },
-    { term: "Penetration test", ru: "Пентест - проверка защиты на прочность.", ex: "We hired a firm for a pentest." },
+    { term: "Penetration test", ru: "Пентест — проверка защиты на прочность.", ex: "We hired a firm for a pentest." },
     { term: "Zero-day", ru: "Уязвимость без патча.", ex: "The zero-day was sold on the dark web." },
-    { term: "Backdoor", ru: "Бэкдор - скрытый доступ.", ex: "Attackers left a backdoor." },
-    { term: "Sandbox", ru: "Песочница - изолированная среда.", ex: "Run the file in a sandbox." },
-    { term: "Log", ru: "Лог - запись событий системы.", ex: "Check the logs for activity." },
-    { term: "Brute force", ru: "Брутфорс - перебор паролей.", ex: "Brute force attack on SSH." },
+    { term: "Backdoor", ru: "Бэкдор — скрытый доступ.", ex: "Attackers left a backdoor." },
+    { term: "Sandbox", ru: "Песочница — изолированная среда.", ex: "Run the file in a sandbox." },
+    { term: "Log", ru: "Лог — запись событий системы.", ex: "Check the logs for activity." },
+    { term: "Brute force", ru: "Брутфорс — перебор паролей.", ex: "Brute force attack on SSH." },
     { term: "Payload", ru: "Полезная нагрузка вредоноса.", ex: "The payload downloaded a trojan." },
-    { term: "Rootkit", ru: "Руткит - скрытый вредонос.", ex: "The rootkit hid from antivirus." }
+    { term: "Rootkit", ru: "Руткит — скрытый вредонос.", ex: "The rootkit hid from antivirus." }
   ],
   it: [
-    { term: "Deploy", ru: "Развернуть - выкатить код на сервер.", ex: "We deploy to production on Fridays." },
-    { term: "Rollback", ru: "Откат к предыдущей версии.", ex: "The update broke things, do a rollback." },
+    { term: "Deploy", ru: "Развернуть — выкатить код на сервер.", ex: "We deploy to production on Fridays." },
+    { term: "Rollback", ru: "Откат к предыдущей версии.", ex: "The update broke things — let's roll back." },
     { term: "Hotfix", ru: "Срочное исправление.", ex: "They released a hotfix in an hour." },
-    { term: "Bug", ru: "Баг - ошибка в коде.", ex: "It's not a bug, it's a feature!" },
+    { term: "Bug", ru: "Баг — ошибка в коде.", ex: "It's not a bug, it's a feature!" },
     { term: "Merge", ru: "Слияние веток кода.", ex: "Merge the feature branch into main." },
-    { term: "Commit", ru: "Коммит - сохранение изменений.", ex: "Commit your changes before switching." },
-    { term: "Repository", ru: "Репозиторий - хранилище кода.", ex: "Clone the repository first." },
+    { term: "Commit", ru: "Коммит — сохранение изменений.", ex: "Commit your changes before switching." },
+    { term: "Repository", ru: "Репозиторий — хранилище кода.", ex: "Clone the repository first." },
     { term: "Branch", ru: "Ветка в git.", ex: "Create a new branch for the fix." },
-    { term: "Fork", ru: "Форк - копия чужого репозитория.", ex: "Fork the repo and open a PR." },
-    { term: "Pull request", ru: "PR - запрос на слияние кода.", ex: "I opened a pull request." },
-    { term: "Legacy code", ru: "Наследственный код.", ex: "Nobody wants to touch legacy code." },
-    { term: "Refactor", ru: "Рефакторинг - улучшение кода.", ex: "We need to refactor this module." },
-    { term: "Code review", ru: "Ревью кода - проверка коллегами.", ex: "Waiting for code review." },
+    { term: "Fork", ru: "Форк — копия чужого репозитория.", ex: "Fork the repo and open a PR." },
+    { term: "Pull request", ru: "PR — запрос на слияние кода.", ex: "I opened a pull request." },
+    { term: "Legacy code", ru: "Устаревший / унаследованный код.", ex: "Nobody wants to touch legacy code." },
+    { term: "Refactor", ru: "Рефакторинг — улучшение кода.", ex: "We need to refactor this module." },
+    { term: "Code review", ru: "Ревью кода — проверка коллегами.", ex: "Waiting for code review." },
     { term: "Tech debt", ru: "Технический долг.", ex: "We'll pay off tech debt next sprint." },
-    { term: "Sprint", ru: "Спринт - короткий цикл работы.", ex: "This sprint we ship the new API." },
-    { term: "Standup", ru: "Планёрка стоя.", ex: "Daily standup at 10 AM." },
-    { term: "Release", ru: "Релиз - публикация версии.", ex: "The release is scheduled for Monday." }
+    { term: "Sprint", ru: "Спринт — короткий цикл работы.", ex: "This sprint we ship the new API." },
+    { term: "Standup", ru: "Ежедневный дейли / короткая планёрка.", ex: "Daily standup at 10 AM." },
+    { term: "Release", ru: "Релиз — публикация версии.", ex: "The release is scheduled for Monday." }
   ],
   abbr: [
-    { term: "CVE", ru: "Common Vulnerabilities and Exposures - ID уязвимости.", ex: "CVE-2024-1234 is critical." },
-    { term: "SOC", ru: "Security Operations Center - центр мониторинга.", ex: "The SOC detected the intrusion." },
-    { term: "SIEM", ru: "Security Information and Event Management.", ex: "SIEM flagged unusual logins." },
-    { term: "IDS / IPS", ru: "Intrusion Detection / Prevention System.", ex: "The IPS blocked the packet." },
-    { term: "MITM", ru: "Man-in-the-Middle - атака посередине.", ex: "Use HTTPS to prevent MITM." },
-    { term: "XSS", ru: "Cross-Site Scripting.", ex: "Sanitize input to avoid XSS." },
-    { term: "SQLi", ru: "SQL Injection.", ex: "The form was vulnerable to SQLi." },
-    { term: "RBAC", ru: "Role-Based Access Control.", ex: "We use RBAC for admin rights." },
-    { term: "MFA", ru: "Multi-Factor Authentication.", ex: "Enable MFA for all accounts." },
-    { term: "VPN", ru: "Virtual Private Network.", ex: "Connect via VPN first." },
-    { term: "RCE", ru: "Remote Code Execution.", ex: "That CVE allows RCE." },
-    { term: "APT", ru: "Advanced Persistent Threat.", ex: "The APT stayed hidden for months." },
-    { term: "DLP", ru: "Data Loss Prevention.", ex: "DLP blocked the email." },
-    { term: "EDR", ru: "Endpoint Detection and Response.", ex: "EDR caught the ransomware." },
-    { term: "WAF", ru: "Web Application Firewall.", ex: "The WAF filtered bad requests." },
-    { term: "API", ru: "Application Programming Interface.", ex: "The API returns JSON." },
-    { term: "CI/CD", ru: "Continuous Integration / Delivery.", ex: "We use CI/CD pipelines." },
-    { term: "UI/UX", ru: "User Interface / User Experience.", ex: "The UI/UX needs a rework." },
-    { term: "OOP", ru: "Object-Oriented Programming.", ex: "OOP helps structure code." },
-    { term: "SQL", ru: "Structured Query Language.", ex: "Write a SQL query to join tables." }
+    { term: "CVE", ru: "Common Vulnerabilities and Exposures — ID уязвимости.", ex: "CVE-2024-1234 is critical." },
+    { term: "SOC", ru: "Security Operations Center — центр мониторинга.", ex: "The SOC detected the intrusion." },
+    { term: "SIEM", ru: "Security Information and Event Management — управление событиями ИБ.", ex: "SIEM flagged unusual logins." },
+    { term: "IDS / IPS", ru: "Intrusion Detection / Prevention System — система обнаружения/предотвращения вторжений.", ex: "The IPS blocked the packet." },
+    { term: "MITM", ru: "Man-in-the-Middle — атака посередине.", ex: "Use HTTPS to prevent MITM." },
+    { term: "XSS", ru: "Cross-Site Scripting — межсайтовый скриптинг.", ex: "Sanitize input to avoid XSS." },
+    { term: "SQLi", ru: "SQL Injection — внедрение SQL-кода.", ex: "The form was vulnerable to SQLi." },
+    { term: "RBAC", ru: "Role-Based Access Control — ролевой контроль доступа.", ex: "We use RBAC for admin rights." },
+    { term: "MFA", ru: "Multi-Factor Authentication — многофакторная аутентификация.", ex: "Enable MFA for all accounts." },
+    { term: "VPN", ru: "Virtual Private Network — виртуальная частная сеть.", ex: "Connect via VPN first." },
+    { term: "RCE", ru: "Remote Code Execution — удалённое выполнение кода.", ex: "That CVE allows RCE." },
+    { term: "APT", ru: "Advanced Persistent Threat — целевая продолжительная угроза.", ex: "The APT stayed hidden for months." },
+    { term: "DLP", ru: "Data Loss Prevention — предотвращение утечек данных.", ex: "DLP blocked the email." },
+    { term: "EDR", ru: "Endpoint Detection and Response — защита конечных точек.", ex: "EDR caught the ransomware." },
+    { term: "WAF", ru: "Web Application Firewall — файрвол веб-приложений.", ex: "The WAF filtered bad requests." },
+    { term: "API", ru: "Application Programming Interface — программный интерфейс.", ex: "The API returns JSON." },
+    { term: "CI/CD", ru: "Continuous Integration / Delivery — непрерывная интеграция и доставка.", ex: "We use CI/CD pipelines." },
+    { term: "UI/UX", ru: "User Interface / User Experience — интерфейс и пользовательский опыт.", ex: "The UI/UX needs a rework." },
+    { term: "OOP", ru: "Object-Oriented Programming — объектно-ориентированное программирование.", ex: "OOP helps structure code." },
+    { term: "SQL", ru: "Structured Query Language — язык структурированных запросов.", ex: "Write a SQL query to join tables." }
   ],
   slang: [
-    { term: "LGTM", ru: "Looks Good To Me - «норм» в ревью.", ex: "LGTM, merge it!" },
-    { term: "WIP", ru: "Work In Progress - в работе.", ex: "This PR is still WIP." },
+    { term: "LGTM", ru: "Looks Good To Me — «норм» в ревью.", ex: "LGTM, merge it!" },
+    { term: "WIP", ru: "Work In Progress — в работе.", ex: "This PR is still WIP." },
     { term: "Script kiddie", ru: "Новичок без понимания.", ex: "He's just a script kiddie." },
     { term: "Red team", ru: "Атакующие в учениях.", ex: "Red team breached the perimeter." },
     { term: "Blue team", ru: "Защитники.", ex: "Blue team stopped the attack." },
@@ -1323,7 +1472,7 @@ const DATA = {
     { term: "Dogfooding", ru: "Использование своего продукта.", ex: "We're dogfooding the new auth." },
     { term: "Rubber duck debugging", ru: "Объяснение кода уточке.", ex: "I rubber ducked it and found the bug." },
     { term: "Bikeshedding", ru: "Спор о мелочах.", ex: "Stop bikeshedding, focus!" },
-    { term: "Firefighting", ru: "Тушение пожаров - срочные проблемы.", ex: "All day firefighting prod issues." },
+    { term: "Firefighting", ru: "Тушение пожаров — срочные проблемы.", ex: "All day firefighting prod issues." },
     { term: "On-call", ru: "Дежурство по инцидентам.", ex: "I'm on-call this week." },
     { term: "Postmortem", ru: "Разбор инцидента.", ex: "Write a postmortem for the outage." },
     { term: "Blast radius", ru: "Масштаб последствий.", ex: "We limited the blast radius." },
@@ -1331,79 +1480,82 @@ const DATA = {
   ]
 };
 
+/* ==================== КВИЗ (EN + RU) ==================== */
 const QUIZ = [
-  { q: "Что такое 'vulnerability'?", a: ["Уязвимость","Вирус","Пароль","Сервер"], c: 0, cat: "ib" },
-  { q: "Что такое 'breach'?", a: ["Патч","Утечка/взлом","Шифрование","Логин"], c: 1, cat: "ib" },
-  { q: "Что означает 'ransomware'?", a: ["Шифровальщик","Антивирус","Браузер","Файрвол"], c: 0, cat: "ib" },
-  { q: "Что такое 'penetration test'?", a: ["Тест скорости","Проверка защиты","Установка ПО","Бэкап"], c: 1, cat: "ib" },
-  { q: "Что означает 'zero-day'?", a: ["Нулевой день","Уязвимость без патча","Релиз","Пустой лог"], c: 1, cat: "ib" },
-  { q: "Что такое 'phishing'?", a: ["Обман для кражи данных","Шифрование","Бэкап","Тестирование"], c: 0, cat: "ib" },
-  { q: "Что такое 'payload'?", a: ["Скрипт атаки","Нагрузка вредоноса","Пароль","Патч"], c: 1, cat: "ib" },
-  { q: "Что означает 'brute force'?", a: ["Перебор паролей","Сильная защита","Пожар","Патч"], c: 0, cat: "ib" },
-  { q: "Что означает 'rollback'?", a: ["Развернуть","Откатить","Удалить","Зашифровать"], c: 1, cat: "it" },
-  { q: "Что такое 'hotfix'?", a: ["Срочное исправление","Горячий сервер","Обновление ОС","Баг"], c: 0, cat: "it" },
-  { q: "Что такое 'merge'?", a: ["Слияние веток","Удаление","Компиляция","Тест"], c: 0, cat: "it" },
-  { q: "Что такое 'pull request'?", a: ["Запрос на слияние","Удаление кода","Бэкап","Релиз"], c: 0, cat: "it" },
-  { q: "Что такое 'legacy code'?", a: ["Новый код","Наследственный код","Чужой код","Пустой файл"], c: 1, cat: "it" },
-  { q: "Что такое 'sprint'?", a: ["Бег","Цикл работы","Баг","Сервер"], c: 1, cat: "it" },
-  { q: "Что такое 'standup'?", a: ["Планёрка стоя","Прыжок","Ошибка","Стоп"], c: 0, cat: "it" },
-  { q: "Что означает CVE?", a: ["Common Vulnerabilities and Exposures","Central Virus Engine","Cyber Verification","Code Editor"], c: 0, cat: "abbr" },
-  { q: "Что означает SOC?", a: ["Security Operations Center","System Online Control","Secure Code","Server Core"], c: 0, cat: "abbr" },
-  { q: "Что означает SIEM?", a: ["Security Information and Event Management","System Email","Secure Internet","Server Monitor"], c: 0, cat: "abbr" },
-  { q: "Что означает MFA?", a: ["Multi-Factor Authentication","Malware Analysis","Main Firewall","Managed File"], c: 0, cat: "abbr" },
-  { q: "Что означает RCE?", a: ["Remote Code Execution","Rapid Encryption","Root Engine","Runtime Error"], c: 0, cat: "abbr" },
-  { q: "Что означает WAF?", a: ["Web Application Firewall","Wireless Filter","Wide Firewall","Web Audit"], c: 0, cat: "abbr" },
-  { q: "Что означает API?", a: ["Application Programming Interface","App Internal","Auto Process","Access Point"], c: 0, cat: "abbr" },
-  { q: "Что означает CI/CD?", a: ["Continuous Integration / Delivery","Code Insert / Delete","Central Int / Dev","Cache Index"], c: 0, cat: "abbr" },
-  { q: "Что значит 'LGTM'?", a: ["Looks Good To Me","Let's Go Meeting","Long Term","Log Message"], c: 0, cat: "slang" },
-  { q: "Что значит 'WIP'?", a: ["Work In Progress","Web Protocol","Warning Intrusion","Wireless IP"], c: 0, cat: "slang" },
-  { q: "Кто такой 'script kiddie'?", a: ["Новичок без понимания","Опытный хакер","Разработчик скриптов","Тестировщик"], c: 0, cat: "slang" },
-  { q: "Что такое 'postmortem'?", a: ["Разбор инцидента","Смерть сервера","Откат","Деплой"], c: 0, cat: "slang" },
-  { q: "Что такое 'blast radius'?", a: ["Масштаб последствий","Мощность атаки","Скорость сети","Размер БД"], c: 0, cat: "slang" },
-  { q: "Что значит 'on-call'?", a: ["Дежурство","Звонок клиенту","Онлайн-конференция","Вызов функции"], c: 0, cat: "slang" },
-  { q: "Что такое 'bikeshedding'?", a: ["Спор о мелочах","Поездка на велосипеде","Код-ревью","Деплой"], c: 0, cat: "slang" },
-  { q: "Что такое 'rubber duck debugging'?", a: ["Объяснение кода уточке","Отладка утёнком","Игра","Сон"], c: 0, cat: "slang" }
+  { q: "Что такое 'vulnerability'?", q_en: "What is a 'vulnerability'?", a: ["Уязвимость","Вирус","Пароль","Сервер"], a_en: ["Weakness / flaw","Virus","Password","Server"], c: 0, cat: "ib" },
+  { q: "Что такое 'breach'?", q_en: "What is a 'breach'?", a: ["Патч","Утечка/взлом","Шифрование","Логин"], a_en: ["Patch","Data leak / hack","Encryption","Login"], c: 1, cat: "ib" },
+  { q: "Что означает 'ransomware'?", q_en: "What does 'ransomware' mean?", a: ["Шифровальщик","Антивирус","Браузер","Файрвол"], a_en: ["Ransom-demanding malware","Antivirus","Browser","Firewall"], c: 0, cat: "ib" },
+  { q: "Что такое 'penetration test'?", q_en: "What is a 'penetration test'?", a: ["Тест скорости","Проверка защиты","Установка ПО","Бэкап"], a_en: ["Speed test","Security test","Software install","Backup"], c: 1, cat: "ib" },
+  { q: "Что означает 'zero-day'?", q_en: "What does 'zero-day' mean?", a: ["Нулевой день","Уязвимость без патча","Релиз","Пустой лог"], a_en: ["Day zero","Unpatched flaw","Release","Empty log"], c: 1, cat: "ib" },
+  { q: "Что такое 'phishing'?", q_en: "What is 'phishing'?", a: ["Обман для кражи данных","Шифрование","Бэкап","Тестирование"], a_en: ["Scam to steal data","Encryption","Backup","Testing"], c: 0, cat: "ib" },
+  { q: "Что такое 'payload'?", q_en: "What is a 'payload'?", a: ["Скрипт атаки","Нагрузка вредоноса","Пароль","Патч"], a_en: ["Attack script","Malicious cargo","Password","Patch"], c: 1, cat: "ib" },
+  { q: "Что означает 'brute force'?", q_en: "What does 'brute force' mean?", a: ["Перебор паролей","Сильная защита","Пожар","Патч"], a_en: ["Password guessing","Strong defense","Fire","Patch"], c: 0, cat: "ib" },
+  { q: "Что означает 'rollback'?", q_en: "What does 'rollback' mean?", a: ["Развернуть","Откатить","Удалить","Зашифровать"], a_en: ["Deploy","Revert to previous version","Delete","Encrypt"], c: 1, cat: "it" },
+  { q: "Что такое 'hotfix'?", q_en: "What is a 'hotfix'?", a: ["Срочное исправление","Горячий сервер","Обновление ОС","Баг"], a_en: ["Urgent fix","Hot server","OS update","Bug"], c: 0, cat: "it" },
+  { q: "Что такое 'merge'?", q_en: "What is a 'merge'?", a: ["Слияние веток","Удаление","Компиляция","Тест"], a_en: ["Combining branches","Deletion","Compilation","Test"], c: 0, cat: "it" },
+  { q: "Что такое 'pull request'?", q_en: "What is a 'pull request'?", a: ["Запрос на слияние","Удаление кода","Бэкап","Релиз"], a_en: ["Request to merge code","Code deletion","Backup","Release"], c: 0, cat: "it" },
+  { q: "Что такое 'legacy code'?", q_en: "What is 'legacy code'?", a: ["Новый код","Устаревший код","Чужой код","Пустой файл"], a_en: ["New code","Old inherited code","Someone's code","Empty file"], c: 1, cat: "it" },
+  { q: "Что такое 'sprint'?", q_en: "What is a 'sprint'?", a: ["Бег","Цикл работы","Баг","Сервер"], a_en: ["Running","Short work cycle","Bug","Server"], c: 1, cat: "it" },
+  { q: "Что такое 'standup'?", q_en: "What is a 'standup'?", a: ["Короткая ежедневная планёрка","Прыжок","Ошибка","Стоп"], a_en: ["Short daily meeting","Jump","Error","Stop"], c: 0, cat: "it" },
+  { q: "Что означает CVE?", q_en: "What does CVE stand for?", a: ["Common Vulnerabilities and Exposures","Central Vulnerability Engine","Cyber Verification Exchange","Code Vulnerability Editor"], c: 0, cat: "abbr" },
+  { q: "Что означает SOC?", q_en: "What does SOC stand for?", a: ["Security Operations Center","System Online Control","Secure Operations Channel","Server Operations Core"], c: 0, cat: "abbr" },
+  { q: "Что означает SIEM?", q_en: "What does SIEM stand for?", a: ["Security Information and Event Management","System Incident and Event Monitor","Secure Infrastructure Event Manager","Server Information Event Module"], c: 0, cat: "abbr" },
+  { q: "Что означает MFA?", q_en: "What does MFA stand for?", a: ["Multi-Factor Authentication","Malware Forensics Analysis","Main Firewall Architecture","Managed File Access"], c: 0, cat: "abbr" },
+  { q: "Что означает RCE?", q_en: "What does RCE stand for?", a: ["Remote Code Execution","Rapid Cipher Encryption","Root Control Engine","Runtime Crash Exception"], c: 0, cat: "abbr" },
+  { q: "Что означает WAF?", q_en: "What does WAF stand for?", a: ["Web Application Firewall","Wireless Access Filter","Wide Area Firewall","Web Audit Framework"], c: 0, cat: "abbr" },
+  { q: "Что означает API?", q_en: "What does API stand for?", a: ["Application Programming Interface","App Protocol Integration","Automated Process Index","Access Point Interface"], c: 0, cat: "abbr" },
+  { q: "Что означает CI/CD?", q_en: "What does CI/CD stand for?", a: ["Continuous Integration / Delivery","Code Inspection / Deployment","Central Integration / Debug","Cluster Infrastructure / Delivery"], c: 0, cat: "abbr" },
+  { q: "Что значит 'LGTM'?", q_en: "What does 'LGTM' mean?", a: ["Looks Good To Me","Let's Go Meeting","Long Term","Log Message"], c: 0, cat: "slang" },
+  { q: "Что значит 'WIP'?", q_en: "What does 'WIP' mean?", a: ["Work In Progress","Web Protocol","Warning Intrusion","Wireless IP"], c: 0, cat: "slang" },
+  { q: "Кто такой 'script kiddie'?", q_en: "Who is a 'script kiddie'?", a: ["Новичок без понимания","Опытный хакер","Разработчик скриптов","Тестировщик"], a_en: ["Beginner using ready scripts","Expert hacker","Script developer","Tester"], c: 0, cat: "slang" },
+  { q: "Что такое 'postmortem'?", q_en: "What is a 'postmortem'?", a: ["Разбор инцидента","Смерть сервера","Откат","Деплой"], a_en: ["Incident review","Server death","Rollback","Deploy"], c: 0, cat: "slang" },
+  { q: "Что такое 'blast radius'?", q_en: "What is 'blast radius'?", a: ["Масштаб последствий","Мощность атаки","Скорость сети","Размер БД"], a_en: ["Scope of impact","Attack power","Network speed","DB size"], c: 0, cat: "slang" },
+  { q: "Что значит 'on-call'?", q_en: "What does 'on-call' mean?", a: ["Дежурство","Звонок клиенту","Онлайн-конференция","Вызов функции"], a_en: ["On duty for incidents","Client call","Online meeting","Function call"], c: 0, cat: "slang" },
+  { q: "Что такое 'bikeshedding'?", q_en: "What is 'bikeshedding'?", a: ["Спор о мелочах","Поездка на велосипеде","Код-ревью","Деплой"], a_en: ["Arguing over trivial things","Bike ride","Code review","Deploy"], c: 0, cat: "slang" },
+  { q: "Что такое 'rubber duck debugging'?", q_en: "What is 'rubber duck debugging'?", a: ["Объяснение кода уточке","Отладка утёнком","Игра","Сон"], a_en: ["Explaining code to a duck","Duck debugging","Game","Sleep"], c: 0, cat: "slang" }
 ];
 
+/* ==================== ИГРА (EN + RU) ==================== */
 const GAME_SCENARIOS = [
-  { s: "Атака с подозрительного IP. Что включить?", o: ["Firewall","Coffee machine","Printer","Monitor"], c: 0 },
-  { s: "Пароли хранятся в открытом виде. Что использовать?", o: ["Encryption","Compression","Duplication","Deletion"], c: 0 },
-  { s: "Письмо с просьбой ввести пароль. Что это?", o: ["Phishing","Patch","Deploy","Backup"], c: 0 },
-  { s: "В коде нашли дыру. Как это называется?", o: ["Vulnerability","Feature","Update","Plugin"], c: 0 },
-  { s: "Нужен второй фактор входа. Что включить?", o: ["MFA","VPN","DNS","CPU"], c: 0 },
-  { s: "Файлы зашифрованы, требуют выкуп. Что это?", o: ["Ransomware","Firewall","Sandbox","Patch"], c: 0 },
-  { s: "Что происходило ночью на сервере?", o: ["Logs","Wallpaper","Browser tabs","Clipboard"], c: 0 },
-  { s: "MITM перехватывает трафик. Что использовать?", o: ["VPN","Excel","Notepad","Calculator"], c: 0 },
-  { s: "Нужно фильтровать веб-запросы. Что поставить?", o: ["WAF","CPU","RAM","SSD"], c: 0 },
-  { s: "Требуется ограничить права по ролям. Что настроить?", o: ["RBAC","DNS","BIOS","CDN"], c: 0 }
+  { s: "Атака с подозрительного IP. Что включить?", s_en: "Attack from a suspicious IP. What to enable?", o: ["Firewall","Coffee machine","Printer","Monitor"], c: 0 },
+  { s: "Пароли хранятся в открытом виде. Что использовать?", s_en: "Passwords stored in plain text. What to use?", o: ["Encryption","Compression","Duplication","Deletion"], c: 0 },
+  { s: "Письмо с просьбой ввести пароль. Что это?", s_en: "An email asking for your password. What is it?", o: ["Phishing","Patch","Deploy","Backup"], c: 0 },
+  { s: "В коде нашли дыру. Как это называется?", s_en: "A security flaw found in code. What is it called?", o: ["Vulnerability","Feature","Update","Plugin"], c: 0 },
+  { s: "Нужен второй фактор входа. Что включить?", s_en: "Need a second login factor. What to turn on?", o: ["MFA","VPN","DNS","CPU"], c: 0 },
+  { s: "Файлы зашифрованы, требуют выкуп. Что это?", s_en: "Files encrypted, ransom demanded. What is it?", o: ["Ransomware","Firewall","Sandbox","Patch"], c: 0 },
+  { s: "Что происходило ночью на сервере?", s_en: "Where to check what happened on the server at night?", o: ["Logs","Wallpaper","Browser tabs","Clipboard"], c: 0 },
+  { s: "MITM перехватывает трафик. Что использовать?", s_en: "MITM intercepts traffic. What should you use?", o: ["VPN","Excel","Notepad","Calculator"], c: 0 },
+  { s: "Нужно фильтровать веб-запросы. Что поставить?", s_en: "Need to filter web requests. What to deploy?", o: ["WAF","CPU","RAM","SSD"], c: 0 },
+  { s: "Требуется ограничить права по ролям. Что настроить?", s_en: "Need to restrict rights by role. What to configure?", o: ["RBAC","DNS","BIOS","CDN"], c: 0 }
 ];
 
+/* ==================== ФРАЗЫ КОТА С ПЕРЕВОДОМ ==================== */
 const CAT_PHRASES = [
-  "Готов к практике?",
-  "Ты справишься. ✦",
-  "Ещё немного - и заговоришь как сеньор.",
-  "Безопасность - это процесс, а не продукт.",
-  "Повторение - лучший способ запомнить.",
-  "Маленькими шагами к большому результату.",
-  "Не спеши: точность важнее скорости.",
-  "Сегодня хороший день для нового слова.",
-  "Тайны слов раскроются перед тобой. ✦"
+  "Ready to practice?",                                  // Готов к практике?
+  "You've got this. ✦",                                  // Ты справишься.
+  "A bit more — and you'll speak like a senior.",        // Ещё немного — и заговоришь как сеньор.
+  "Security is a process, not a product.",               // Безопасность — это процесс, а не продукт.
+  "Repetition is the best way to remember.",             // Повторение — лучший способ запомнить.
+  "Small steps lead to big results.",                    // Маленькими шагами к большому результату.
+  "Take your time: accuracy matters more than speed.",   // Не спеши: точность важнее скорости.
+  "Today is a great day to learn a new word.",           // Сегодня хороший день для нового слова.
+  "The secrets of words will open up to you. ✦"          // Тайны слов раскроются перед тобой.
 ];
 
 const PRAISE = [
-  "Верно.",
-  "Отлично, так держать.",
-  "Точно в цель! ✦",
-  "Умница. Ещё одно слово в копилку.",
-  "Идеально. Кот доволен. 🐾"
+  "Correct!",                                            // Верно!
+  "Great job, keep it up!",                              // Отлично, так держать!
+  "Spot on! ✦",                                          // Точно в цель!
+  "Smart move. Another word in the bag.",                // Умница. Ещё одно слово в копилку.
+  "Purr-fect! The cat approves. 🐾"                      // Идеально. Кот доволен.
 ];
 
 const CHEER = [
-  "Ничего, попробуем ещё.",
-  "Почти! Загляни в карточки.",
-  "Не сдавайся.",
-  "Ошибка - тоже путь к знанию.",
-  "Спокойно, всё получится."
+  "No worries, let's try again.",                        // Ничего, попробуем ещё.
+  "So close! Check the flashcards.",                     // Почти! Загляни в карточки.
+  "Don't give up!",                                      // Не сдавайся!
+  "Mistakes are part of learning.",                      // Ошибка — тоже путь к знанию.
+  "Stay calm, you'll get it."                            // Спокойно, всё получится.
 ];
 
 
@@ -1548,22 +1700,22 @@ function renderCards(cat, q = "") {
   if (!items.length) {
     grid.innerHTML = `<div class="empty">
       <svg class="icon icon-lg"><use href="#i-cat"/></svg>
-      <span>Ничего не найдено</span>
+      <span>${t("nothing_found")}</span>
     </div>`;
     return;
   }
   grid.innerHTML = items.map(it => `
     <div class="card">
-      <div class="front">${it.term}<small>Click to see the translation.</small></div>
+      <div class="front">${it.term}<small>${t("tap_card")}</small></div>
       <div class="back">
-        <div class="ru">${it.ru}</div>
+        <div class="term-back">${it.term}</div>
         <div class="ex">${it.ex}</div>
+        <div class="ru">${it.ru}</div>
       </div>
     </div>
   `).join("");
   grid.querySelectorAll(".card").forEach(c => c.addEventListener("click", () => c.classList.toggle("flipped")));
 }
-["ib","it","abbr","slang"].forEach(c => renderCards(c));
 
 document.querySelectorAll(".search").forEach(inp => {
   inp.addEventListener("input", e => renderCards(e.target.dataset.search, e.target.value));
@@ -1636,7 +1788,7 @@ function resetQuiz() {
 document.getElementById("startQuiz").addEventListener("click", () => {
   let pool = quizState.cat === "all" ? QUIZ : QUIZ.filter(q => q.cat === quizState.cat);
   pool = shuffle(pool).slice(0, 10);
-  if (!pool.length) { alert("Нет вопросов"); return; }
+  if (!pool.length) { alert("No questions available"); return; }
   quizState.qs = pool;
   quizState.i = 0;
   quizState.score = 0;
@@ -1648,13 +1800,14 @@ document.getElementById("startQuiz").addEventListener("click", () => {
 
 function showQ() {
   const q = quizState.qs[quizState.i];
-  const t = quizState.qs.length;
+  const tCount = quizState.qs.length;
   quizState.answered = false;
-  document.getElementById("qCount").textContent = `${quizState.i + 1} / ${t}`;
-  document.getElementById("qFill").style.width = `${(quizState.i / t) * 100}%`;
-  document.getElementById("qText").textContent = q.q;
+  document.getElementById("qCount").textContent = `${quizState.i + 1} / ${tCount}`;
+  document.getElementById("qFill").style.width = `${(quizState.i / tCount) * 100}%`;
+  document.getElementById("qText").textContent = (taskLang === "en" && q.q_en) ? q.q_en : q.q;
+  const answers = (taskLang === "en" && q.a_en) ? q.a_en : q.a;
   const optsEl = document.getElementById("qOpts");
-  optsEl.innerHTML = q.a.map((txt, i) => `<button class="opt" data-i="${i}">${txt}</button>`).join("");
+  optsEl.innerHTML = answers.map((txt, i) => `<button class="opt" data-i="${i}">${txt}</button>`).join("");
   optsEl.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answerQ(parseInt(b.dataset.i))));
   const fb = document.getElementById("qFb");
   fb.className = "fb";
@@ -1676,17 +1829,17 @@ function answerQ(idx) {
   if (idx === q.c) {
     quizState.score++;
     fb.className = "fb ok show";
-    fb.textContent = "Верно.";
+    fb.textContent = t("fb_ok");
     sparkleBurst(opts[q.c], 8);
     catSay(PRAISE[Math.floor(Math.random() * PRAISE.length)], "happy");
   } else {
     fb.className = "fb no show";
-    fb.textContent = "Неверно. Правильный ответ подсвечен.";
+    fb.textContent = t("fb_no");
     catSay(CHEER[Math.floor(Math.random() * CHEER.length)]);
   }
   const nextBtn = document.getElementById("qNext");
   nextBtn.style.display = "block";
-  nextBtn.textContent = quizState.i === quizState.qs.length - 1 ? "Результат" : "Далее →";
+  nextBtn.textContent = quizState.i === quizState.qs.length - 1 ? t("btn_result") : t("btn_next");
 }
 
 document.getElementById("qNext").addEventListener("click", () => {
@@ -1698,14 +1851,14 @@ document.getElementById("qNext").addEventListener("click", () => {
 function showQResult() {
   document.getElementById("quizBox").style.display = "none";
   document.getElementById("quizResult").style.display = "block";
-  const t = quizState.qs.length;
-  const pct = Math.round((quizState.score / t) * 100);
+  const tCount = quizState.qs.length;
+  const pct = Math.round((quizState.score / tCount) * 100);
   let msg;
-  if (pct >= 90) msg = "Отличный результат. Материал освоен уверенно.";
-  else if (pct >= 70) msg = "Хороший результат. Осталось закрепить детали.";
-  else if (pct >= 50) msg = "Неплохо. Стоит ещё раз пройтись по карточкам.";
-  else msg = "Пока сложно. Вернитесь к карточкам и попробуйте снова.";
-  document.getElementById("qrScore").textContent = `${quizState.score} из ${t} · ${pct}%`;
+  if (pct >= 90) msg = taskLang === "en" ? "Awesome result! You've mastered this topic." : "Отличный результат! Материал освоен уверенно.";
+  else if (pct >= 70) msg = taskLang === "en" ? "Good job! Just a few details left to polish." : "Хороший результат. Осталось закрепить детали.";
+  else if (pct >= 50) msg = taskLang === "en" ? "Not bad. Try reviewing the cards one more time." : "Неплохо. Стоит ещё раз пройтись по карточкам.";
+  else msg = taskLang === "en" ? "Tough one. Go back to the cards and try again." : "Пока сложно. Вернитесь к карточкам и попробуйте снова.";
+  document.getElementById("qrScore").textContent = `${quizState.score} / ${tCount} · ${pct}%`;
   document.getElementById("qrMsg").textContent = msg;
 
   const filled = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 50 ? 1 : 0;
@@ -1717,9 +1870,9 @@ function showQResult() {
 
   if (pct >= 70) {
     setTimeout(() => sparkleBurst(document.getElementById("qrScore"), 10), 120);
-    catSay("Отличная работа. ✦", "happy");
+    catSay("Great work! ✦", "happy");
   } else {
-    catSay("Ничего, потренируемся ещё.");
+    catSay("No worries, let's practice more.");
   }
 }
 
@@ -1738,14 +1891,14 @@ function initFlash() {
 
 function showFlash() {
   const c = flashState.cards[flashState.i];
-  const t = flashState.cards.length;
-  document.getElementById("fCount").textContent = `${flashState.i + 1} / ${t}`;
-  document.getElementById("fFill").style.width = `${((flashState.i + 1) / t) * 100}%`;
+  const tCount = flashState.cards.length;
+  document.getElementById("fCount").textContent = `${flashState.i + 1} / ${tCount}`;
+  document.getElementById("fFill").style.width = `${((flashState.i + 1) / tCount) * 100}%`;
   document.getElementById("fTerm").textContent = c.term;
   document.getElementById("fHint").style.display = "block";
   document.getElementById("fBack").style.display = "none";
-  document.getElementById("fRu").textContent = c.ru;
   document.getElementById("fEx").textContent = c.ex;
+  document.getElementById("fRu").textContent = c.ru;
 }
 
 document.getElementById("flashCard").addEventListener("click", () => {
@@ -1767,7 +1920,7 @@ let matchState = { pairs: [], selected: null, matched: 0 };
 
 function initMatch() {
   const all = [];
-  Object.keys(DATA).forEach(cat => DATA[cat].forEach(it => all.push({ term: it.term, ru: it.ru.split("-")[0].trim() })));
+  Object.keys(DATA).forEach(cat => DATA[cat].forEach(it => all.push({ term: it.term, ru: it.ru.split("—")[0].trim() })));
   const picked = shuffle(all).slice(0, 5);
   matchState.pairs = picked;
   matchState.selected = null;
@@ -1783,9 +1936,9 @@ function renderMatch() {
   grid.innerHTML = all.map(it => `<button class="match-item" data-id="${it.id}" data-side="${it.side}">${it.text}</button>`).join("");
   grid.querySelectorAll(".match-item").forEach(b => b.addEventListener("click", () => tapMatch(b)));
 
-  const t = matchState.pairs.length;
-  document.getElementById("mCount").textContent = `${matchState.matched} / ${t}`;
-  document.getElementById("mFill").style.width = `${(matchState.matched / t) * 100}%`;
+  const tCount = matchState.pairs.length;
+  document.getElementById("mCount").textContent = `${matchState.matched} / ${tCount}`;
+  document.getElementById("mFill").style.width = `${(matchState.matched / tCount) * 100}%`;
   document.getElementById("mFb").className = "fb";
   document.getElementById("mFb").textContent = "";
 }
@@ -1817,15 +1970,15 @@ function tapMatch(btn) {
     matchState.matched++;
     matchState.selected = null;
     sparkleBurst(b, 5);
-    const t = matchState.pairs.length;
-    document.getElementById("mCount").textContent = `${matchState.matched} / ${t}`;
-    document.getElementById("mFill").style.width = `${(matchState.matched / t) * 100}%`;
-    if (matchState.matched === t) {
+    const tCount = matchState.pairs.length;
+    document.getElementById("mCount").textContent = `${matchState.matched} / ${tCount}`;
+    document.getElementById("mFill").style.width = `${(matchState.matched / tCount) * 100}%`;
+    if (matchState.matched === tCount) {
       const fb = document.getElementById("mFb");
       fb.className = "fb ok show";
-      fb.textContent = "Все пары найдены. Нажмите «Назад», чтобы сыграть ещё.";
+      fb.textContent = t("match_done");
       sparkleBurst(document.getElementById("matchGrid"), 10);
-      catSay("Мур! Все пары на месте. ✦", "happy");
+      catSay("Meow! All pairs are in place. ✦", "happy");
     }
   } else {
     a.classList.add("wrong");
@@ -1853,10 +2006,10 @@ function initSpell() {
 
 function showSpell() {
   const c = spellState.items[spellState.i];
-  const t = spellState.items.length;
+  const tCount = spellState.items.length;
   spellState.checked = false;
-  document.getElementById("sCount").textContent = `${spellState.i + 1} / ${t}`;
-  document.getElementById("sFill").style.width = `${(spellState.i / t) * 100}%`;
+  document.getElementById("sCount").textContent = `${spellState.i + 1} / ${tCount}`;
+  document.getElementById("sFill").style.width = `${(spellState.i / tCount) * 100}%`;
   document.getElementById("sRu").textContent = c.ru;
   const inp = document.getElementById("sInput");
   inp.value = "";
@@ -1864,7 +2017,7 @@ function showSpell() {
   inp.disabled = false;
   inp.focus();
   document.getElementById("sFb").className = "fb";
-  document.getElementById("sCheck").textContent = "Проверить";
+  document.getElementById("sCheck").textContent = t("btn_check");
 }
 
 document.getElementById("sCheck").addEventListener("click", () => {
@@ -1877,7 +2030,7 @@ document.getElementById("sCheck").addEventListener("click", () => {
     const ok = inp.value.trim().toLowerCase() === c.term.toLowerCase();
     inp.classList.add(ok ? "correct" : "wrong");
     fb.className = "fb show " + (ok ? "ok" : "no");
-    fb.textContent = ok ? "Верно." : `Правильный ответ: «${c.term}»`;
+    fb.textContent = ok ? t("fb_ok") : (taskLang === "en" ? `Correct answer: "${c.term}"` : `Правильный ответ: «${c.term}»`);
     if (ok) {
       sparkleBurst(inp, 7);
       catSay(PRAISE[Math.floor(Math.random() * PRAISE.length)], "happy");
@@ -1887,14 +2040,14 @@ document.getElementById("sCheck").addEventListener("click", () => {
     spellState.checked = true;
     inp.disabled = true;
     document.getElementById("sCheck").textContent =
-      spellState.i === spellState.items.length - 1 ? "Завершить" : "Далее →";
+      spellState.i === spellState.items.length - 1 ? t("btn_finish") : t("btn_next");
   } else {
     spellState.i++;
     if (spellState.i >= spellState.items.length) {
-      document.getElementById("sRu").textContent = "Все слова пройдены. ✦";
+      document.getElementById("sRu").textContent = t("spell_done");
       document.getElementById("sInput").style.display = "none";
       fb.className = "fb ok show";
-      fb.textContent = "Нажмите «Назад» и начните заново.";
+      fb.textContent = t("spell_done_sub");
       document.getElementById("sCheck").style.display = "none";
       return;
     }
@@ -1913,9 +2066,9 @@ function resetGame() {
   gameState = { i: 0, score: 0, hp: 3, active: false, order: shuffle([...GAME_SCENARIOS]) };
   document.getElementById("gScore").textContent = "0";
   document.getElementById("gHp").textContent = "3";
-  document.getElementById("gScenario").textContent = "Нажмите «Старт», чтобы начать";
+  document.getElementById("gScenario").textContent = t("game_idle");
   document.getElementById("gOpts").innerHTML = "";
-  document.getElementById("gStart").textContent = "Старт";
+  document.getElementById("gStart").textContent = t("btn_start");
 }
 
 document.getElementById("gStart").addEventListener("click", () => {
@@ -1935,17 +2088,17 @@ document.getElementById("gStart").addEventListener("click", () => {
 
 function showGame() {
   if (gameState.i >= gameState.order.length) {
-    document.getElementById("gScenario").textContent = "Все испытания пройдены.✦";
+    document.getElementById("gScenario").textContent = t("game_win");
     document.getElementById("gOpts").innerHTML = "";
-    document.getElementById("gStart").textContent = "Ещё раз";
+    document.getElementById("gStart").textContent = t("btn_again");
     gameState.active = false;
-    catSay("Система под защитой.", "happy");
+    catSay("System secured!", "happy");
     return;
   }
   const s = gameState.order[gameState.i];
-  document.getElementById("gScenario").textContent = s.s;
+  document.getElementById("gScenario").textContent = (taskLang === "en" && s.s_en) ? s.s_en : s.s;
   const optsEl = document.getElementById("gOpts");
-  optsEl.innerHTML = s.o.map((t, i) => `<button class="opt" data-i="${i}">${t}</button>`).join("");
+  optsEl.innerHTML = s.o.map((txt, i) => `<button class="opt" data-i="${i}">${txt}</button>`).join("");
   optsEl.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answerGame(parseInt(b.dataset.i))));
 }
 
@@ -1968,11 +2121,11 @@ function answerGame(idx) {
 
   setTimeout(() => {
     if (gameState.hp <= 0) {
-      document.getElementById("gScenario").textContent = "Система взломана. Попробуйте ещё раз.";
+      document.getElementById("gScenario").textContent = t("game_lose");
       document.getElementById("gOpts").innerHTML = "";
-      document.getElementById("gStart").textContent = "Заново";
+      document.getElementById("gStart").textContent = t("btn_retry");
       gameState.active = false;
-      catSay("Не переживай, попробуем снова.");
+      catSay("Don't worry, let's try again.");
       return;
     }
     gameState.i++;
@@ -1980,6 +2133,7 @@ function answerGame(idx) {
   }, 800);
 }
 
+applyLang();
 setTimeout(newPhrase, 6000);
 </script>
 </body>

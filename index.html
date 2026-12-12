@@ -1074,7 +1074,7 @@ body.light .paw-mark { opacity: .04; }
     </div>
     <p class="cat-speech" id="catSpeechWrap">
       <svg class="icon icon-sm"><use href="#i-cat"/></svg>
-      <!-- Ready to practice? — Готов к практике? -->
+      <!-- Ready to practice? - Готов к практике? -->
       <span id="catSpeech">Ready to practice?</span>
     </p>
   </header>
@@ -1097,7 +1097,7 @@ body.light .paw-mark { opacity: .04; }
 
     <section class="view" id="view-abbr">
       <h2 class="view-title">Abbreviations</h2>
-      <p class="view-sub" data-i18n="sub_abbr">CVE, SOC, SIEM — decoded</p>
+      <p class="view-sub" data-i18n="sub_abbr">CVE, SOC, SIEM - decoded</p>
       <input type="text" class="search" data-search="abbr" placeholder="Search" />
       <div class="cards" id="cards-abbr"></div>
     </section>
@@ -1222,7 +1222,7 @@ body.light .paw-mark { opacity: .04; }
           <span id="mCount">0/0</span>
         </div>
         <div style="text-align:center; font-size:13px; color:var(--text-dim); margin-bottom:14px" data-i18n="match_hint">
-          Find a pair: term — translation
+          Find a pair: term - translation
         </div>
         <div class="match-grid" id="matchGrid"></div>
         <div class="fb" id="mFb" style="margin-top:14px"></div>
@@ -1297,7 +1297,7 @@ const I18N = {
   en: {
     sub_ib: "Everyday terms",
     sub_it: "Deploy, code review, workflows",
-    sub_abbr: "CVE, SOC, SIEM — decoded",
+    sub_abbr: "CVE, SOC, SIEM - decoded",
     sub_slang: "How devs talk in chats and meetups",
     sub_practice: "Choose a practice mode",
     desc_quiz: "4 answer choices",
@@ -1309,7 +1309,7 @@ const I18N = {
     btn_start_quiz: "Start quiz",
     btn_restart: "Try again",
     tap_card: "Tap to see example & translation",
-    match_hint: "Find a pair: term — translation",
+    match_hint: "Find a pair: term - translation",
     spell_hint: "Type the term in English",
     btn_check: "Check",
     btn_next: "Next →",
@@ -1333,7 +1333,7 @@ const I18N = {
   ru: {
     sub_ib: "Термины на каждый день",
     sub_it: "Деплой, код-ревью, процессы",
-    sub_abbr: "CVE, SOC, SIEM — расшифровка",
+    sub_abbr: "CVE, SOC, SIEM - расшифровка",
     sub_slang: "Как говорят в чатах и на митапах",
     sub_practice: "Выберите формат занятия",
     desc_quiz: "4 варианта ответа",
@@ -1345,7 +1345,7 @@ const I18N = {
     btn_start_quiz: "Начать квиз",
     btn_restart: "Пройти ещё раз",
     tap_card: "Нажмите, чтобы увидеть пример и перевод",
-    match_hint: "Найдите пару: термин — перевод",
+    match_hint: "Найдите пару: термин - перевод",
     spell_hint: "Напишите термин по-английски",
     btn_check: "Проверить",
     btn_next: "Далее →",
@@ -1401,69 +1401,69 @@ document.getElementById("langToggle").addEventListener("click", () => {
 /* ==================== ДАННЫЕ КАРТОЧЕК ==================== */
 const DATA = {
   ib: [
-    { term: "Vulnerability", ru: "Уязвимость — слабое место в системе.", ex: "The patch fixes a critical vulnerability." },
-    { term: "Exploit", ru: "Эксплойт — код, использующий уязвимость.", ex: "Hackers used a zero-day exploit." },
+    { term: "Vulnerability", ru: "Уязвимость - слабое место в системе.", ex: "The patch fixes a critical vulnerability." },
+    { term: "Exploit", ru: "Эксплойт - код, использующий уязвимость.", ex: "Hackers used a zero-day exploit." },
     { term: "Breach", ru: "Утечка / взлом данных.", ex: "A data breach affected 2M users." },
-    { term: "Patch", ru: "Патч — обновление, закрывающее уязвимость.", ex: "Install the latest patch." },
-    { term: "Threat actor", ru: "Угрожающая сторона — хакер или группа.", ex: "The threat actor is linked to APT." },
-    { term: "Firewall", ru: "Файрвол — фильтр трафика.", ex: "Configure the firewall to block traffic." },
+    { term: "Patch", ru: "Патч - обновление, закрывающее уязвимость.", ex: "Install the latest patch." },
+    { term: "Threat actor", ru: "Угрожающая сторона - хакер или группа.", ex: "The threat actor is linked to APT." },
+    { term: "Firewall", ru: "Файрвол - фильтр трафика.", ex: "Configure the firewall to block traffic." },
     { term: "Encryption", ru: "Шифрование данных.", ex: "Use AES encryption at rest." },
     { term: "Malware", ru: "Вредоносное ПО.", ex: "The malware spread via phishing." },
-    { term: "Phishing", ru: "Фишинг — обман для кражи данных.", ex: "He clicked a phishing link." },
+    { term: "Phishing", ru: "Фишинг - обман для кражи данных.", ex: "He clicked a phishing link." },
     { term: "Ransomware", ru: "Шифровальщик с требованием выкупа.", ex: "Ransomware locked all files." },
-    { term: "Penetration test", ru: "Пентест — проверка защиты на прочность.", ex: "We hired a firm for a pentest." },
+    { term: "Penetration test", ru: "Пентест - проверка защиты на прочность.", ex: "We hired a firm for a pentest." },
     { term: "Zero-day", ru: "Уязвимость без патча.", ex: "The zero-day was sold on the dark web." },
-    { term: "Backdoor", ru: "Бэкдор — скрытый доступ.", ex: "Attackers left a backdoor." },
-    { term: "Sandbox", ru: "Песочница — изолированная среда.", ex: "Run the file in a sandbox." },
-    { term: "Log", ru: "Лог — запись событий системы.", ex: "Check the logs for activity." },
-    { term: "Brute force", ru: "Брутфорс — перебор паролей.", ex: "Brute force attack on SSH." },
+    { term: "Backdoor", ru: "Бэкдор - скрытый доступ.", ex: "Attackers left a backdoor." },
+    { term: "Sandbox", ru: "Песочница - изолированная среда.", ex: "Run the file in a sandbox." },
+    { term: "Log", ru: "Лог - запись событий системы.", ex: "Check the logs for activity." },
+    { term: "Brute force", ru: "Брутфорс - перебор паролей.", ex: "Brute force attack on SSH." },
     { term: "Payload", ru: "Полезная нагрузка вредоноса.", ex: "The payload downloaded a trojan." },
-    { term: "Rootkit", ru: "Руткит — скрытый вредонос.", ex: "The rootkit hid from antivirus." }
+    { term: "Rootkit", ru: "Руткит - скрытый вредонос.", ex: "The rootkit hid from antivirus." }
   ],
   it: [
-    { term: "Deploy", ru: "Развернуть — выкатить код на сервер.", ex: "We deploy to production on Fridays." },
-    { term: "Rollback", ru: "Откат к предыдущей версии.", ex: "The update broke things — let's roll back." },
+    { term: "Deploy", ru: "Развернуть - выкатить код на сервер.", ex: "We deploy to production on Fridays." },
+    { term: "Rollback", ru: "Откат к предыдущей версии.", ex: "The update broke things - let's roll back." },
     { term: "Hotfix", ru: "Срочное исправление.", ex: "They released a hotfix in an hour." },
-    { term: "Bug", ru: "Баг — ошибка в коде.", ex: "It's not a bug, it's a feature!" },
+    { term: "Bug", ru: "Баг - ошибка в коде.", ex: "It's not a bug, it's a feature!" },
     { term: "Merge", ru: "Слияние веток кода.", ex: "Merge the feature branch into main." },
-    { term: "Commit", ru: "Коммит — сохранение изменений.", ex: "Commit your changes before switching." },
-    { term: "Repository", ru: "Репозиторий — хранилище кода.", ex: "Clone the repository first." },
+    { term: "Commit", ru: "Коммит - сохранение изменений.", ex: "Commit your changes before switching." },
+    { term: "Repository", ru: "Репозиторий - хранилище кода.", ex: "Clone the repository first." },
     { term: "Branch", ru: "Ветка в git.", ex: "Create a new branch for the fix." },
-    { term: "Fork", ru: "Форк — копия чужого репозитория.", ex: "Fork the repo and open a PR." },
-    { term: "Pull request", ru: "PR — запрос на слияние кода.", ex: "I opened a pull request." },
+    { term: "Fork", ru: "Форк - копия чужого репозитория.", ex: "Fork the repo and open a PR." },
+    { term: "Pull request", ru: "PR - запрос на слияние кода.", ex: "I opened a pull request." },
     { term: "Legacy code", ru: "Устаревший / унаследованный код.", ex: "Nobody wants to touch legacy code." },
-    { term: "Refactor", ru: "Рефакторинг — улучшение кода.", ex: "We need to refactor this module." },
-    { term: "Code review", ru: "Ревью кода — проверка коллегами.", ex: "Waiting for code review." },
+    { term: "Refactor", ru: "Рефакторинг - улучшение кода.", ex: "We need to refactor this module." },
+    { term: "Code review", ru: "Ревью кода - проверка коллегами.", ex: "Waiting for code review." },
     { term: "Tech debt", ru: "Технический долг.", ex: "We'll pay off tech debt next sprint." },
-    { term: "Sprint", ru: "Спринт — короткий цикл работы.", ex: "This sprint we ship the new API." },
+    { term: "Sprint", ru: "Спринт - короткий цикл работы.", ex: "This sprint we ship the new API." },
     { term: "Standup", ru: "Ежедневный дейли / короткая планёрка.", ex: "Daily standup at 10 AM." },
-    { term: "Release", ru: "Релиз — публикация версии.", ex: "The release is scheduled for Monday." }
+    { term: "Release", ru: "Релиз - публикация версии.", ex: "The release is scheduled for Monday." }
   ],
   abbr: [
-    { term: "CVE", ru: "Common Vulnerabilities and Exposures — ID уязвимости.", ex: "CVE-2024-1234 is critical." },
-    { term: "SOC", ru: "Security Operations Center — центр мониторинга.", ex: "The SOC detected the intrusion." },
-    { term: "SIEM", ru: "Security Information and Event Management — управление событиями ИБ.", ex: "SIEM flagged unusual logins." },
-    { term: "IDS / IPS", ru: "Intrusion Detection / Prevention System — система обнаружения/предотвращения вторжений.", ex: "The IPS blocked the packet." },
-    { term: "MITM", ru: "Man-in-the-Middle — атака посередине.", ex: "Use HTTPS to prevent MITM." },
-    { term: "XSS", ru: "Cross-Site Scripting — межсайтовый скриптинг.", ex: "Sanitize input to avoid XSS." },
-    { term: "SQLi", ru: "SQL Injection — внедрение SQL-кода.", ex: "The form was vulnerable to SQLi." },
-    { term: "RBAC", ru: "Role-Based Access Control — ролевой контроль доступа.", ex: "We use RBAC for admin rights." },
-    { term: "MFA", ru: "Multi-Factor Authentication — многофакторная аутентификация.", ex: "Enable MFA for all accounts." },
-    { term: "VPN", ru: "Virtual Private Network — виртуальная частная сеть.", ex: "Connect via VPN first." },
-    { term: "RCE", ru: "Remote Code Execution — удалённое выполнение кода.", ex: "That CVE allows RCE." },
-    { term: "APT", ru: "Advanced Persistent Threat — целевая продолжительная угроза.", ex: "The APT stayed hidden for months." },
-    { term: "DLP", ru: "Data Loss Prevention — предотвращение утечек данных.", ex: "DLP blocked the email." },
-    { term: "EDR", ru: "Endpoint Detection and Response — защита конечных точек.", ex: "EDR caught the ransomware." },
-    { term: "WAF", ru: "Web Application Firewall — файрвол веб-приложений.", ex: "The WAF filtered bad requests." },
-    { term: "API", ru: "Application Programming Interface — программный интерфейс.", ex: "The API returns JSON." },
-    { term: "CI/CD", ru: "Continuous Integration / Delivery — непрерывная интеграция и доставка.", ex: "We use CI/CD pipelines." },
-    { term: "UI/UX", ru: "User Interface / User Experience — интерфейс и пользовательский опыт.", ex: "The UI/UX needs a rework." },
-    { term: "OOP", ru: "Object-Oriented Programming — объектно-ориентированное программирование.", ex: "OOP helps structure code." },
-    { term: "SQL", ru: "Structured Query Language — язык структурированных запросов.", ex: "Write a SQL query to join tables." }
+    { term: "CVE", ru: "Common Vulnerabilities and Exposures - ID уязвимости.", ex: "CVE-2024-1234 is critical." },
+    { term: "SOC", ru: "Security Operations Center - центр мониторинга.", ex: "The SOC detected the intrusion." },
+    { term: "SIEM", ru: "Security Information and Event Management - управление событиями ИБ.", ex: "SIEM flagged unusual logins." },
+    { term: "IDS / IPS", ru: "Intrusion Detection / Prevention System - система обнаружения/предотвращения вторжений.", ex: "The IPS blocked the packet." },
+    { term: "MITM", ru: "Man-in-the-Middle - атака посередине.", ex: "Use HTTPS to prevent MITM." },
+    { term: "XSS", ru: "Cross-Site Scripting - межсайтовый скриптинг.", ex: "Sanitize input to avoid XSS." },
+    { term: "SQLi", ru: "SQL Injection - внедрение SQL-кода.", ex: "The form was vulnerable to SQLi." },
+    { term: "RBAC", ru: "Role-Based Access Control - ролевой контроль доступа.", ex: "We use RBAC for admin rights." },
+    { term: "MFA", ru: "Multi-Factor Authentication - многофакторная аутентификация.", ex: "Enable MFA for all accounts." },
+    { term: "VPN", ru: "Virtual Private Network - виртуальная частная сеть.", ex: "Connect via VPN first." },
+    { term: "RCE", ru: "Remote Code Execution - удалённое выполнение кода.", ex: "That CVE allows RCE." },
+    { term: "APT", ru: "Advanced Persistent Threat - целевая продолжительная угроза.", ex: "The APT stayed hidden for months." },
+    { term: "DLP", ru: "Data Loss Prevention - предотвращение утечек данных.", ex: "DLP blocked the email." },
+    { term: "EDR", ru: "Endpoint Detection and Response - защита конечных точек.", ex: "EDR caught the ransomware." },
+    { term: "WAF", ru: "Web Application Firewall - файрвол веб-приложений.", ex: "The WAF filtered bad requests." },
+    { term: "API", ru: "Application Programming Interface - программный интерфейс.", ex: "The API returns JSON." },
+    { term: "CI/CD", ru: "Continuous Integration / Delivery - непрерывная интеграция и доставка.", ex: "We use CI/CD pipelines." },
+    { term: "UI/UX", ru: "User Interface / User Experience - интерфейс и пользовательский опыт.", ex: "The UI/UX needs a rework." },
+    { term: "OOP", ru: "Object-Oriented Programming - объектно-ориентированное программирование.", ex: "OOP helps structure code." },
+    { term: "SQL", ru: "Structured Query Language - язык структурированных запросов.", ex: "Write a SQL query to join tables." }
   ],
   slang: [
-    { term: "LGTM", ru: "Looks Good To Me — «норм» в ревью.", ex: "LGTM, merge it!" },
-    { term: "WIP", ru: "Work In Progress — в работе.", ex: "This PR is still WIP." },
+    { term: "LGTM", ru: "Looks Good To Me - «норм» в ревью.", ex: "LGTM, merge it!" },
+    { term: "WIP", ru: "Work In Progress - в работе.", ex: "This PR is still WIP." },
     { term: "Script kiddie", ru: "Новичок без понимания.", ex: "He's just a script kiddie." },
     { term: "Red team", ru: "Атакующие в учениях.", ex: "Red team breached the perimeter." },
     { term: "Blue team", ru: "Защитники.", ex: "Blue team stopped the attack." },
@@ -1472,7 +1472,7 @@ const DATA = {
     { term: "Dogfooding", ru: "Использование своего продукта.", ex: "We're dogfooding the new auth." },
     { term: "Rubber duck debugging", ru: "Объяснение кода уточке.", ex: "I rubber ducked it and found the bug." },
     { term: "Bikeshedding", ru: "Спор о мелочах.", ex: "Stop bikeshedding, focus!" },
-    { term: "Firefighting", ru: "Тушение пожаров — срочные проблемы.", ex: "All day firefighting prod issues." },
+    { term: "Firefighting", ru: "Тушение пожаров - срочные проблемы.", ex: "All day firefighting prod issues." },
     { term: "On-call", ru: "Дежурство по инцидентам.", ex: "I'm on-call this week." },
     { term: "Postmortem", ru: "Разбор инцидента.", ex: "Write a postmortem for the outage." },
     { term: "Blast radius", ru: "Масштаб последствий.", ex: "We limited the blast radius." },
@@ -1533,9 +1533,9 @@ const GAME_SCENARIOS = [
 const CAT_PHRASES = [
   "Ready to practice?",                                  // Готов к практике?
   "You've got this. ✦",                                  // Ты справишься.
-  "A bit more — and you'll speak like a senior.",        // Ещё немного — и заговоришь как сеньор.
-  "Security is a process, not a product.",               // Безопасность — это процесс, а не продукт.
-  "Repetition is the best way to remember.",             // Повторение — лучший способ запомнить.
+  "A bit more - and you'll speak like a senior.",        // Ещё немного - и заговоришь как сеньор.
+  "Security is a process, not a product.",               // Безопасность - это процесс, а не продукт.
+  "Repetition is the best way to remember.",             // Повторение - лучший способ запомнить.
   "Small steps lead to big results.",                    // Маленькими шагами к большому результату.
   "Take your time: accuracy matters more than speed.",   // Не спеши: точность важнее скорости.
   "Today is a great day to learn a new word.",           // Сегодня хороший день для нового слова.
@@ -1554,7 +1554,7 @@ const CHEER = [
   "No worries, let's try again.",                        // Ничего, попробуем ещё.
   "So close! Check the flashcards.",                     // Почти! Загляни в карточки.
   "Don't give up!",                                      // Не сдавайся!
-  "Mistakes are part of learning.",                      // Ошибка — тоже путь к знанию.
+  "Mistakes are part of learning.",                      // Ошибка - тоже путь к знанию.
   "Stay calm, you'll get it."                            // Спокойно, всё получится.
 ];
 
@@ -1920,7 +1920,7 @@ let matchState = { pairs: [], selected: null, matched: 0 };
 
 function initMatch() {
   const all = [];
-  Object.keys(DATA).forEach(cat => DATA[cat].forEach(it => all.push({ term: it.term, ru: it.ru.split("—")[0].trim() })));
+  Object.keys(DATA).forEach(cat => DATA[cat].forEach(it => all.push({ term: it.term, ru: it.ru.split("-")[0].trim() })));
   const picked = shuffle(all).slice(0, 5);
   matchState.pairs = picked;
   matchState.selected = null;
